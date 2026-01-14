@@ -1,0 +1,787 @@
+/* home.css - Enhanced CSS for an Attractive Banking Home Page with Blue-Themed Dark Mode and Always Blue Quick Transfer */
+
+/* CSS Variables for Themes */
+:root {
+  --primary-color: #007bff;
+  --secondary-color: #28a745;
+  --accent-color: #ffc107;
+  --danger-color: #dc3545;
+  --text-color: #333;
+  --bg-color: #f8f9fa;
+  --card-bg: #ffffff;
+  --sidebar-bg: #ffffff;
+  --border-color: #e9ecef;
+  --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --transition: all 0.3s ease;
+}
+
+.dark-mode {
+  --text-color: #e9ecef;
+  --bg-color: #1a1a2e; /* Blue-tinted dark background */
+  --card-bg: #16213e; /* Dark blue card background */
+  --sidebar-bg: #0f3460; /* Deeper blue sidebar */
+  --border-color: #533483; /* Subtle blue border */
+  --shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+  --primary-color: #007bff; /* Keep primary blue */
+  --secondary-color: #0056b3; /* Darker blue for secondary */
+}
+
+.light-mode {
+  /* Default light mode */
+}
+
+/* Global Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  line-height: 1.6;
+}
+
+/* App Layout */
+.nx-app-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar */
+.nx-sidebar-premium {
+  width: 280px;
+  background-color: var(--sidebar-bg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow);
+  position: fixed;
+  height: 100vh;
+  overflow-y: auto;
+  z-index: 100;
+}
+
+.nx-brand-section {
+  display: flex;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+/* Logo Container */
+.brand-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 10px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.brand-header:hover {
+  transform: translateX(5px);
+}
+
+/* The Logo Box - Isse visibility fix hogi */
+.nx-logo-box {
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  border-radius: 12px;
+  
+  /* Modern Gradient Background */
+  background: linear-gradient(135deg, var(--accent) 0%, #6366f1 100%);
+  
+  /* Shadow for Depth */
+  box-shadow: 0 8px 16px rgba(0, 119, 255, 0.2);
+  
+  /* Ensuring emoji/icon inside is visible */
+  color: white; 
+}
+
+/* Brand Name Text Styling */
+.brand-name {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  background: linear-gradient(to right, var(--text-main), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  /* Fallback color for browsers that don't support clip */
+  color: var(--text-main); 
+}
+
+/* Dark Theme specific shadow adjustment */
+.dark-theme .nx-logo-box {
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.nx-brand-name {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--primary-color);
+}
+
+.nx-nav-menu {
+  flex: 1;
+}
+
+.nx-nav-item {
+  padding: 12px 15px;
+  margin-bottom: 5px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: var(--transition);
+  font-weight: 500;
+}
+
+.nx-nav-item:hover {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+.nx-nav-item.active {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+.nx-sidebar-bottom {
+  margin-top: auto;
+}
+
+.theme-toggle-pill {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: none;
+  border-radius: 25px;
+  background:blue;
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+  transition: var(--transition);
+}
+
+.theme-toggle-pill:hover {
+  transform: scale(1.05);
+}
+
+.auth-btn-group {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-login-outline {
+  flex: 1;
+  padding: 10px;
+  border: 2px solid var(--primary-color);
+  background: transparent;
+  color: var(--primary-color);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.btn-login-outline:hover {
+  background-color:blue;
+  color: white;
+}
+
+.btn-reg-solid {
+  flex: 1;
+  padding: 10px;
+  background-color:blue;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.btn-reg-solid:hover {
+  background-color:blue;
+}
+
+/* Main Panel */
+.nx-main-panel {
+  flex: 1;
+  margin-left: 280px;
+  padding: 20px;
+  background-color: var(--bg-color);
+}
+
+/* Top Navigation */
+.nx-top-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding: 15px 20px;
+  background-color: var(--card-bg);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+
+.nx-search-wrapper {
+  position: relative;
+  flex: 1;
+  max-width: 400px;
+}
+
+.search-icon {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.2rem;
+}
+
+.nx-search-wrapper input {
+  width: 100%;
+  padding: 10px 40px;
+  border: 1px solid var(--border-color);
+  border-radius: 25px;
+  outline: none;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}
+
+.nx-profile-section {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.welcome-msg {
+  font-weight: 600;
+  color: var(--primary-color);
+}
+
+.nx-user-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+}
+
+/* Hero Slider */
+.nx-hero-slider {
+  position: relative;
+  width: 100%;
+  height: 300px;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  margin-bottom: 30px;
+}
+
+.slider-canvas {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+
+.promo-slide {
+  min-width: 100%;
+  position: relative;
+}
+
+.slide-image-full {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.slide-overlay {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  color: white;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.slide-overlay h2 {
+  font-size: 1.8rem;
+  margin-bottom: 5px;
+}
+
+.slide-overlay p {
+  font-size: 1rem;
+}
+
+.slider-dots {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.dot.active {
+  background-color: white;
+}
+
+.slider-prev, .slider-next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(0, 0, 0, 0.5);
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.2rem;
+  transition: var(--transition);
+}
+
+.slider-prev {
+  left: 10px;
+}
+
+.slider-next {
+  right: 10px;
+}
+
+.slider-prev:hover, .slider-next:hover {
+  background-color: rgba(0, 0, 0, 0.8);
+}
+
+/* Services Panel */
+.nx-services-panel {
+  margin-bottom: 30px;
+}
+
+.nx-services-panel h3 {
+  margin-bottom: 15px;
+  font-size: 1.5rem;
+  color: var(--primary-color);
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 15px;
+}
+
+.service-card {
+  background-color: var(--card-bg);
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+}
+
+.icon-circle {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 10px;
+  font-size: 1.5rem;
+}
+
+/* Bottom Row */
+.nx-bottom-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+/* Card Container */
+.nx-card-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.nx-credit-card-premium {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 15px;
+  padding: 20px;
+  color: white;
+  box-shadow: var(--shadow);
+}
+
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.visa-logo {
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+.card-balance {
+  font-size: 2rem;
+  margin-bottom: 20px;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+}
+
+.nx-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 15px;
+}
+
+.stat-card {
+  background-color: var(--card-bg);
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+.stat-card label {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: 600;
+  color: var(--text-color);
+}
+
+.score-meter {
+  width: 100%;
+  height: 10px;
+  background-color: var(--border-color);
+  border-radius: 5px;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--secondary-color), var(--accent-color));
+  border-radius: 5px;
+  transition: width 0.5s ease;
+}
+
+/* Recent Activity */
+.nx-recent-activity {
+  background-color: var(--card-bg);
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.section-header h3 {
+  font-size: 1.5rem;
+  color: var(--primary-color);
+}
+
+.view-all {
+  color: var(--primary-color);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.transaction-list {
+  margin-bottom: 20px;
+}
+
+.transaction-item {
+  display: flex;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.t-icon {
+  font-size: 1.5rem;
+  margin-right: 15px;
+}
+
+.t-info {
+  flex: 1;
+}
+
+.t-info strong {
+  display: block;
+  font-weight: 600;
+}
+
+.t-info small {
+  color: #666;
+}
+
+.t-amount {
+  font-weight: bold;
+}
+
+.t-amount.credit {
+  color: var(--secondary-color);
+}
+
+.t-amount.debit {
+  color: var(--danger-color);
+}
+
+.send-money-btn {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(45deg, #007bff, #0056b3); /* Always blue gradient */
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: var(--transition);
+}
+
+.send-money-btn:hover {
+  transform: scale(1.05);
+}
+
+/* Floating Action Button */
+.nx-fab {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+  z-index: 200;
+}
+
+.nx-fab:hover {
+  transform: scale(1.1);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .nx-sidebar-premium {
+    width: 100%;
+    position: static;
+    height: auto;
+  }
+
+  .nx-main-panel {
+    margin-left: 0;
+  }
+
+  .nx-bottom-row {
+    grid-template-columns: 1fr;
+  }
+
+  .nx-top-nav {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .services-grid {
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  }
+
+  .nx-stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* home.css - Enhanced Blue-Themed Themes */
+
+:root {
+  --primary-color: #0061f2;
+  --secondary-color: #10b981;
+  --accent-color: #f59e0b;
+  --danger-color: #ef4444;
+  --text-main: #1e293b;
+  --text-sub: #64748b;
+  --bg-color: #f8faff;
+  --card-bg: #ffffff;
+  --sidebar-bg: #ffffff;
+  --border-color: #e2e8f0;
+  --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Enhanced Blue Dark Mode */
+.dark-mode {
+  --text-main: #f1f5f9; /* Bright white-grey text for clear visibility */
+  --text-sub: #94a3b8;
+  --bg-color: #0f172a; /* Rich Navy Dark Background */
+  --card-bg: #1e293b; /* Slate Blue Cards */
+  --sidebar-bg: #111827; /* Darker Sidebar */
+  --border-color: #334155;
+  --shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4);
+  --primary-color: #3b82f6; /* Lighter blue for dark background */
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  transition: var(--transition);
+}
+
+.nx-app-layout { display: flex; min-height: 100vh; }
+
+/* Sidebar Fixes */
+.nx-sidebar-premium {
+  width: 280px;
+  background-color: var(--sidebar-bg);
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  height: 100vh;
+  border-right: 1px solid var(--border-color);
+  z-index: 100;
+  transition: var(--transition);
+}
+
+.nx-nav-item {
+  padding: 12px 15px;
+  margin-bottom: 8px;
+  border-radius: 12px;
+  cursor: pointer;
+  color: var(--text-sub);
+  transition: var(--transition);
+}
+
+.nx-nav-item:hover, .nx-nav-item.active {
+  background-color: var(--primary-color);
+  color: #ffffff !important;
+}
+
+/* Main Panel Visibility */
+.nx-main-panel {
+  flex: 1;
+  margin-left: 280px;
+  padding: 30px;
+  background-color: var(--bg-color);
+  transition: var(--transition);
+}
+
+.nx-top-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 25px;
+  background-color: var(--card-bg);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  margin-bottom: 30px;
+}
+
+/* Input Visibility in Dark Mode */
+.nx-search-wrapper input {
+  width: 100%;
+  padding: 12px 45px;
+  border: 1px solid var(--border-color);
+  border-radius: 30px;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  outline: none;
+}
+
+.nx-search-wrapper input::placeholder {
+  color: var(--text-sub);
+}
+
+/* Service Cards */
+.service-card {
+  background-color: var(--card-bg);
+  padding: 25px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  color: var(--text-main);
+  transition: var(--transition);
+}
+
+/* Stats and Activities */
+.stat-card, .nx-recent-activity {
+  background-color: var(--card-bg);
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  color: var(--text-main);
+}
+
+.transaction-item {
+  border-bottom: 1px solid var(--border-color);
+  padding: 15px 0;
+}
+
+.t-info small { color: var(--text-sub); }
+
+/* Quick Transfer Always Blue */
+.send-money-btn {
+  width: 100%;
+  padding: 15px;
+  background: linear-gradient(135deg, #0061f2, #00ba9d);
+  color: #fff;
+  border: none;
+  border-radius: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+/* Theme Toggle Button */
+.theme-toggle-pill {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 50px;
+  cursor: pointer;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+

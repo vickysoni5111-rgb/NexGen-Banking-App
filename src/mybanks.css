@@ -1,0 +1,125 @@
+/* Layout & Sidebar Setup */
+.banks-layout {
+    display: flex;
+    height: 100vh;
+    transition: 0.3s ease;
+}
+
+.light-theme { background: #f4f7fe; color: #1e293b; }
+.dark-theme { background: #0f172a; color: #f8fafc; }
+
+/* Sidebar Re-use */
+.app-sidebar {
+    width: 260px;
+    background: white;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid #eef2f6;
+}
+.dark-theme .app-sidebar { background: #1e293b; border-color: #334155; }
+
+.nav-link {
+    padding: 14px 18px;
+    margin-bottom: 10px;
+    border-radius: 12px;
+    cursor: pointer;
+    display: flex;
+    gap: 12px;
+    font-weight: 500;
+}
+.nav-link.active { background: #0066ff; color: white; }
+
+/* Main Content Area */
+.banks-main-content {
+    flex: 1;
+    padding: 40px;
+    overflow-y: auto;
+}
+
+.banks-top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.header-text h1 { font-size: 28px; font-weight: 800; margin: 0; }
+.header-text p { opacity: 0.7; margin: 5px 0 0; }
+
+.link-bank-btn {
+    padding: 12px 24px;
+    background: #0066ff;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(0, 102, 255, 0.2);
+}
+
+/* Premium Bank Cards */
+.premium-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+    gap: 30px;
+}
+
+.bank-card-v2 {
+    height: 240px;
+    border-radius: 30px;
+    padding: 30px;
+    position: relative;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+    transition: 0.3s;
+}
+
+.bank-card-v2:hover { transform: translateY(-8px); }
+
+.card-inner-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.bank-meta { display: flex; gap: 15px; }
+.bank-icon-bg {
+    width: 48px; height: 48px;
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(10px);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+}
+
+.bank-title { font-size: 18px; font-weight: 700; margin: 0; }
+.type-tag { font-size: 10px; background: rgba(0,0,0,0.2); padding: 2px 8px; border-radius: 6px; }
+
+.card-upi-logo { width: 40px; height: 40px; border-radius: 10px; background: white; padding: 5px; }
+
+.card-inner-mid { margin-top: 30px; }
+.card-inner-mid label { font-size: 12px; opacity: 0.8; }
+.balance-text { font-size: 36px; font-weight: 800; margin: 5px 0 0; }
+
+.card-inner-bottom { margin-top: auto; }
+.acc-number-display { font-family: 'Courier New', monospace; font-size: 18px; letter-spacing: 2px; margin-bottom: 15px; }
+
+.card-footer-info { display: flex; justify-content: space-between; align-items: flex-end; }
+.card-footer-info label { font-size: 10px; opacity: 0.7; }
+.card-footer-info p { margin: 0; font-weight: 600; }
+.visa-brand { font-size: 24px; font-weight: 900; font-style: italic; opacity: 0.9; }
+
+.card-chip {
+    position: absolute; right: 40px; top: 100px;
+    width: 50px; height: 38px;
+    background: linear-gradient(135deg, #fde68a, #f59e0b);
+    border-radius: 8px; opacity: 0.9;
+}
+
+.theme-toggle-btn {
+    padding: 12px; border-radius: 10px; border: none;
+    background: #0066ff; color: white; cursor: pointer;
+}

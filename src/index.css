@@ -1,0 +1,23 @@
+/* Layout Styling */
+.dashboard-layout { display: flex; min-height: 100vh; background: #f4f7fe; }
+.sidebar-simple { width: 250px; background: #fff; padding: 30px; border-right: 1px solid #e2e8f0; }
+.sidebar-simple h2 { color: #2563eb; cursor: pointer; margin-bottom: 40px; }
+.sidebar-simple li { list-style: none; padding: 15px 0; cursor: pointer; color: #64748b; }
+.sidebar-simple li.active { color: #2563eb; font-weight: bold; }
+
+.dashboard-main { flex: 1; padding: 40px; }
+.stats-grid-new { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 30px; }
+
+.stat-card { padding: 30px; border-radius: 20px; box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
+.blue-gradient { background: linear-gradient(135deg, #2563eb, #1e40af); color: white; }
+.green-light { background: #dcfce7; color: #166534; }
+.white-card { background: white; }
+.amount { font-size: 2rem; font-weight: 800; margin: 10px 0; }
+
+/* Table Styling */
+.table-box { background: white; border-radius: 20px; padding: 20px; margin-top: 20px; }
+.clean-table { width: 100%; border-collapse: collapse; }
+.clean-table th { text-align: left; padding: 15px; border-bottom: 1px solid #eee; }
+.clean-table td { padding: 15px; border-bottom: 1px solid #fafafa; }
+.text-green { color: #22c55e; font-weight: bold; }
+.text-red { color: #ef4444; font-weight: bold; }
